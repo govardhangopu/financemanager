@@ -122,7 +122,8 @@ export const updateRow = async ({
             frequency = ?,
             start_date = ?,
             end_date = ?,
-            description = ?
+            description = ?,
+            updated_at = CURRENT_TIMESTAMP
          WHERE scenarioid = ?
          AND scenario_changeid = ?`,
         [

@@ -10,10 +10,10 @@ This describes the current application architecture.
 |---|---|---|
 | React application | Pages, forms, charts, browser navigation, and client-side session state | `frontend/src/` |
 | Express API | Authentication, authorization, validation, and HTTP endpoints | `backend/src/` |
-| MySQL database | Persistent users, transactions, categories, budgets, goals, scenarios, and related records | `backend/config/schema.sql` |
+| Database | Persistent users, transactions, categories, budgets, goals, scenarios, and related records; MySQL is default and PostgreSQL is selectable | `backend/config/schema.sql`, `backend/config/schema.postgres.sql` |
 | Demo adapter | In-browser implementation of supported API routes for sample data | `frontend/src/demo/demoStore.js` |
 
-The frontend communicates with the API through Axios clients configured by `VITE_API_URL`. Finance endpoints require a JWT bearer token. Controllers call service modules, which apply business rules and call repositories that execute MySQL queries.
+The frontend communicates with the API through Axios clients configured by `VITE_API_URL`. Finance endpoints require a JWT bearer token. Controllers call service modules, which apply business rules and call repositories. The database adapter translates the existing repository query/result conventions for the selected driver.
 
 ```mermaid
 flowchart LR
@@ -22,12 +22,12 @@ flowchart LR
     API[Express API]
     Services[Services]
     Repositories[Repositories]
-    MySQL[(MySQL)]
+    Database[(MySQL or PostgreSQL)]
     Demo[Demo adapter + sessionStorage]
 
     Browser --> React
     React -->|normal session: HTTPS/API + bearer JWT| API
-    API --> Services --> Repositories --> MySQL
+    API --> Services --> Repositories --> Database
     React -->|demo session: intercepted API-shaped requests| Demo
 ```
 
@@ -35,7 +35,7 @@ The editable diagram is [FinanceManager.mmd](diagrams/FinanceManager.mmd).
 
 ## Current hosted topology
 
-The frontend is hosted separately from the Express API and MySQL database. The API's allowed CORS origins include the public frontend and local Vite development (`http://localhost:5173`). The backend connects to MySQL using the `MYSQL*` environment variables. Local startup and environment configuration are described in [Deployment and operations](Deployment.md).
+The frontend is hosted separately from the Express API and database. The API's allowed CORS origins include the public frontend and local Vite development (`http://localhost:5173`). The backend selects MySQL or PostgreSQL using `DB_DIALECT`. Local startup and environment configuration are described in [Deployment and operations](Deployment.md).
 
 ## Normal request flow
 

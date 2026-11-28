@@ -1,10 +1,9 @@
-import { connectDB } from "../../config/db.js";
+import { connectDB, DB_DIALECT } from "../../config/db.js";
 
 export const fetchMonthlyNetFlow = async (userid) => {
     const pool = connectDB();
 
-    const [rows] = await pool.query(
-        `
+    const mysqlQuery = `
         SELECT
             DATE_FORMAT(t.date, '%Y-%m') AS month,
             SUM(
@@ -22,7 +21,27 @@ export const fetchMonthlyNetFlow = async (userid) => {
           AND t.date >= DATE_SUB(DATE_FORMAT(CURDATE(), '%Y-%m-01'), INTERVAL 6 MONTH)
         GROUP BY DATE_FORMAT(t.date, '%Y-%m')
         ORDER BY month ASC
-        `,
+        `;
+    const postgresQuery = `
+        SELECT
+            TO_CHAR(t.date, 'YYYY-MM') AS month,
+            SUM(
+                CASE
+                    WHEN c.type = 'income' THEN t.amount
+                    WHEN c.type = 'expense' THEN -t.amount
+                    ELSE 0
+                END
+            ) AS net_flow
+        FROM transactions t
+        LEFT JOIN categories c ON t.categoryid = c.categoryid
+        WHERE t.userid = ?
+          AND t.date < DATE_TRUNC('month', CURRENT_DATE)
+          AND t.date >= DATE_TRUNC('month', CURRENT_DATE) - INTERVAL '6 months'
+        GROUP BY TO_CHAR(t.date, 'YYYY-MM')
+        ORDER BY month ASC
+    `;
+    const [rows] = await pool.query(
+        DB_DIALECT === "postgres" ? postgresQuery : mysqlQuery,
         [userid]
     );
 

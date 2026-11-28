@@ -24,7 +24,7 @@ export const fetchById = async ({ userid, scenarioid }) => {
 // UPDATE
 export const updateRow = async ({ userid, scenarioid, name, description }) => {
     const pool = connectDB();
-    const [rows] = await pool.query(`UPDATE scenarios SET name = ?, description = ? WHERE userid = ? AND scenarioid = ?;`, [name, description, userid, scenarioid])
+    const [rows] = await pool.query(`UPDATE scenarios SET name = ?, description = ?, updated_at = CURRENT_TIMESTAMP WHERE userid = ? AND scenarioid = ?;`, [name, description, userid, scenarioid])
     return rows;
 }
 

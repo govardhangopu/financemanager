@@ -143,7 +143,8 @@ export const update = async ({
             name = ?,
             target_amount = ?,
             target_date = ?,
-            description = ?
+            description = ?,
+            updated_at = CURRENT_TIMESTAMP
         WHERE goalid = ?
           AND userid = ?
         `,

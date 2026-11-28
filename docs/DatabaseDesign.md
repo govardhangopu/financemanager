@@ -1,6 +1,6 @@
 # Database design
 
-The authoritative schema is [`backend/config/schema.sql`](../backend/config/schema.sql). This document summarizes the current MySQL tables and relationships; it does not define a future schema.
+The schemas are [`backend/config/schema.sql`](../backend/config/schema.sql) for MySQL and [`backend/config/schema.postgres.sql`](../backend/config/schema.postgres.sql) for PostgreSQL. They represent the same application tables and relationships in their respective dialects.
 
 ## Tables
 

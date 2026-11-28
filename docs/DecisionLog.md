@@ -24,6 +24,14 @@ The demo uses synthetic records and a local adapter, so users can explore data-b
 
 Database dates are formatted as `YYYY-MM-DD` at the SQL boundary where calendar dates are returned. This avoids JavaScript timezone conversion moving a date to the previous or next day.
 
+### Database engine is selectable
+
+The backend defaults to MySQL and also supports PostgreSQL through `DB_DIALECT`. Each backend process uses one selected engine, while repository results and application API behavior remain consistent.
+
+### Database dialect is selected at backend startup
+
+The backend defaults to MySQL and also supports PostgreSQL through `DB_DIALECT`. A single database is selected for each backend process; both repository paths preserve the same feature API behavior.
+
 ## Known implementation differences and follow-up
 
 - **`is_partial`:** It was an early feature and is no longer intended as product behavior. References remain in the current schema/API/frontend; removing them needs a coordinated migration. It should not be reintroduced into product copy.
