@@ -67,7 +67,7 @@ const PrivacyPolicy = () => (
                     account linking. Password-reset emails are sent through
                     Resend. The frontend is hosted on Vercel, the API is
                     hosted on Render, and the MySQL database is hosted on
-                    Aiven. These providers may process information as needed
+                    Neon. These providers may process information as needed
                     to host, operate, secure, and maintain their services.
                     Data locations and provider-specific retention practices
                     depend on the deployment configuration and each
